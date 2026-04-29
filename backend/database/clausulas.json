@@ -1,0 +1,18 @@
+[
+    {
+        "termo": "renovação automática",
+        "descricao": "Cláusula que pode comprometer o utilizador caso não esteja atento aos prazos."
+    },
+    {
+        "termo": "multa rescisória",
+        "descricao": "Pode indicar penalidades financeiras elevadas em caso de cancelamento."
+    },
+    {
+        "termo": "exclusividade",
+        "descricao": "Impede o contratado de prestar serviços similares a terceiros."
+    },
+    {
+        "termo": "foro",
+        "descricao": "Define a jurisdição onde possíveis conflitos legais serão resolvidos."
+    }
+]

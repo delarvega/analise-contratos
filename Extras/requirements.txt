@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pymupdf
+jinja2
+requests
+python-multipart
+pyinstaller

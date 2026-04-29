@@ -1,0 +1,69 @@
+# ⚡ GUIA RÁPIDO DE CORREÇÃO - AnalisePro
+
+## O PROBLEMA EM UMA LINHA
+**Ollama não está rodando → AnalisePro tenta conectar nele → Falha silenciosamente**
+
+---
+
+## SOLUÇÃO EM 3 PASSOS
+
+### 1️⃣ ABRIR TERMINAL E RODAR OLLAMA
+```powershell
+ollama serve
+```
+**Esperar aparecer:** `Listening on 127.0.0.1:11434`  
+**NÃO FECHAR** este terminal
+
+### 2️⃣ ABRIR NOVO TERMINAL E VERIFICAR MODELO
+```powershell
+ollama list
+```
+**Se não houver `llama3`:**
+```powershell
+ollama pull llama3
+```
+
+### 3️⃣ EXECUTAR ANALISEPRO
+```powershell
+"C:\Users\Thiago Vega\Documents\Programas App\analise-contratos\dist\AnalisePro.exe"
+```
+
+---
+
+## ✅ PRONTO! 
+O navegador deve abrir e você pode usar a aplicação.
+
+---
+
+## 🔧 SE NÃO FUNCIONAR
+
+**Erro de porta 8000?**
+```powershell
+Get-NetTCPConnection -LocalPort 8000
+# Se houver, encerrar:
+taskkill /PID [numero_mostrado] /F
+```
+
+**Quer ver erros em tempo real?**
+```powershell
+cd "C:\Users\Thiago Vega\Documents\Programas App\analise-contratos"
+pip install -r requirements.txt
+python backend/main.py
+```
+
+---
+
+## 📝 RESUMO
+
+| O que fazer | Comando |
+|------------|---------|
+| Iniciar Ollama | `ollama serve` |
+| Verificar modelo | `ollama list` |
+| Baixar modelo | `ollama pull llama3` |
+| Executar App | Double-click no `AnalisePro.exe` ou comando acima |
+| Ver erros reais | `python backend/main.py` |
+| Liberar porta 8000 | `taskkill /PID 2044 /F` |
+
+---
+
+✨ Está funcionando? Parabéns! 🎉

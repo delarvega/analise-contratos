@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnalisePro | Inteligência em Contratos</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-contract"></i>
+                <span>Analise<span>Pro</span></span>
+            </div>
+            <p class="tagline">Análise inteligente de contratos com IA local.</p>
+        </header>
+
+        <main>
+            <div class="upload-section card">
+                <h3><i class="fas fa-upload"></i> Upload do Contrato</h3>
+                <p>Selecione um arquivo PDF para iniciar a análise automática.</p>
+                
+                <form id="uploadForm">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="pdfInput" accept="application/pdf" hidden>
+                        <label for="pdfInput" class="custom-file-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="fileName">Escolher Arquivo PDF</span>
+                        </label>
+                    </div>
+                    <button type="submit" id="analyzeBtn" class="btn-primary" disabled>
+                        <span>Analisar Agora</span>
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="loader"></div>
+                <p id="loadingMessage">Processando contrato com IA...</p>
+                <p class="loading-timer">Tempo decorrido: <span id="loadingTimer">0</span>s</p>
+                <button type="button" id="cancelBtn" class="btn-secondary">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+
+            <div id="healthWarning" class="hidden card warning-card">
+                <h3><i class="fas fa-triangle-exclamation"></i> IA indisponível</h3>
+                <p id="healthWarningMessage">
+                    O Ollama não está rodando. Inicie o Ollama (<code>ollama serve</code>)
+                    e instale um modelo (<code>ollama pull qwen2.5-coder:1.5b</code>).
+                </p>
+                <button type="button" id="healthRetryBtn" class="btn-secondary">
+                    <i class="fas fa-rotate-right"></i> Tentar novamente
+                </button>
+            </div>
+
+            <div id="results" class="hidden">
+                <div class="result-grid">
+                    <section class="resumo-card card">
+                        <h3><i class="fas fa-align-left"></i> Resumo Executivo</h3>
+                        <div id="resumoContent" class="content-text"></div>
+                    </section>
+
+                    <section class="alertas-card card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Cláusulas Críticas</h3>
+                        <div id="alertasContent"></div>
+                    </section>
+                </div>
+                
+                <div class="actions">
+                    <button onclick="window.print()" class="btn-secondary">
+                        <i class="fas fa-print"></i> Imprimir Relatório
+                    </button>
+                    <button onclick="location.reload()" class="btn-text">
+                        <i class="fas fa-redo"></i> Nova Análise
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 AnalisePro - Sistema de Análise de Contratos</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
